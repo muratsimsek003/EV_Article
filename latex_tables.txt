@@ -1,0 +1,123 @@
+%==========================================================================
+% TABLE tab5 : held-out test performance, SET B (13 features), random 80/20
+%==========================================================================
+CNN (Deep Learning) & 7.10 & 4.64 & 0.607 & 55.99 \\
+LSTM & 7.33 & 4.67 & 0.581 & 56.25 \\
+Linear Regression & 7.26 & 4.66 & 0.589 & 56.40 \\
+SVM & 7.30 & 4.32 & 0.584 & 50.63 \\
+KNN & 7.23 & 4.61 & 0.592 & 53.79 \\
+Decision Tree & 7.04 & 4.43 & 0.614 & 53.45 \\
+Random Forest & 6.89 & 4.23 & 0.630 & 48.67 \\
+XGBoost & 6.95 & 4.37 & 0.623 & 52.90 \\
+GBM & 7.10 & 4.42 & 0.608 & 53.17 \\
+LightGBM & 6.96 & 4.37 & 0.623 & 52.88 \\
+
+%==========================================================================
+% TABLE tab:ablation : SET A vs SET B (why behavioural history matters)
+%==========================================================================
+Linear Regression & 10.97 & 0.062 & 7.26 & 0.589 & 33.8\% \\
+SVM & 11.41 & -0.015 & 7.30 & 0.584 & 36.0\% \\
+KNN & 11.15 & 0.030 & 7.23 & 0.592 & 35.2\% \\
+Decision Tree & 10.89 & 0.076 & 7.04 & 0.614 & 35.3\% \\
+Random Forest & 10.94 & 0.068 & 6.89 & 0.630 & 37.0\% \\
+XGBoost & 10.88 & 0.078 & 6.95 & 0.623 & 36.1\% \\
+GBM & 10.89 & 0.076 & 7.10 & 0.608 & 34.8\% \\
+LightGBM & 10.90 & 0.074 & 6.96 & 0.623 & 36.2\% \\
+
+%==========================================================================
+% TABLE tab:cv : 5x2 cross-validation, mean +- sd
+%==========================================================================
+CNN (Deep Learning) & 7.819 $\pm$ 0.201 & --- & --- & --- \\
+LSTM & 7.996 $\pm$ 0.231 & --- & --- & --- \\
+Linear Regression & 7.809 $\pm$ 0.232 & 5.020 $\pm$ 0.087 & 0.5411 $\pm$ 0.0252 & 57.97 $\pm$ 1.01 \\
+SVM & 7.867 $\pm$ 0.303 & 4.661 $\pm$ 0.119 & 0.5344 $\pm$ 0.0278 & 52.68 $\pm$ 0.70 \\
+KNN & 7.780 $\pm$ 0.220 & 4.831 $\pm$ 0.084 & 0.5447 $\pm$ 0.0179 & 54.04 $\pm$ 0.84 \\
+Decision Tree & 8.006 $\pm$ 0.333 & 4.900 $\pm$ 0.132 & 0.5177 $\pm$ 0.0312 & 54.64 $\pm$ 0.73 \\
+Random Forest & 7.404 $\pm$ 0.220 & 4.478 $\pm$ 0.060 & 0.5876 $\pm$ 0.0190 & 49.40 $\pm$ 1.02 \\
+XGBoost & 7.520 $\pm$ 0.194 & 4.643 $\pm$ 0.072 & 0.5746 $\pm$ 0.0169 & 53.16 $\pm$ 1.16 \\
+GBM & 7.572 $\pm$ 0.224 & 4.676 $\pm$ 0.090 & 0.5688 $\pm$ 0.0181 & 53.41 $\pm$ 1.17 \\
+LightGBM & 7.558 $\pm$ 0.230 & 4.644 $\pm$ 0.083 & 0.5704 $\pm$ 0.0188 & 52.54 $\pm$ 1.06 \\
+
+%==========================================================================
+% FRIEDMAN + WILCOXON over ALL models that have 5x2 folds
+%==========================================================================
+% models compared: 10 ; folds: 10
+% Friedman chi2 = 78.785 ; df = 9 ; p = 2.8156e-13
+%   mean rank Random Forest          1.00
+%   mean rank XGBoost                2.40
+%   mean rank LightGBM               3.30
+%   mean rank GBM                    3.50
+%   mean rank KNN                    6.00
+%   mean rank Linear Regression      6.50
+%   mean rank CNN (Deep Learning)    6.60
+%   mean rank SVM                    7.20
+%   mean rank Decision Tree          9.10
+%   mean rank LSTM                   9.40
+
+% TABLE tab:stats  (best model = Random Forest)
+Random Forest vs.\ CNN (Deep Learning) & -0.415 & 0.0 & 0.0020 & 0.0176 & yes \\
+Random Forest vs.\ LSTM & -0.592 & 0.0 & 0.0020 & 0.0176 & yes \\
+Random Forest vs.\ Linear Regression & -0.405 & 0.0 & 0.0020 & 0.0176 & yes \\
+Random Forest vs.\ SVM & -0.463 & 0.0 & 0.0020 & 0.0176 & yes \\
+Random Forest vs.\ KNN & -0.376 & 0.0 & 0.0020 & 0.0176 & yes \\
+Random Forest vs.\ Decision Tree & -0.602 & 0.0 & 0.0020 & 0.0176 & yes \\
+Random Forest vs.\ XGBoost & -0.116 & 0.0 & 0.0020 & 0.0176 & yes \\
+Random Forest vs.\ GBM & -0.168 & 0.0 & 0.0020 & 0.0176 & yes \\
+Random Forest vs.\ LightGBM & -0.154 & 0.0 & 0.0020 & 0.0176 & yes \\
+
+%==========================================================================
+% TABLE tab:importance : permutation importance + mean |SHAP| (Random Forest)
+%==========================================================================
+user\_prev\_mean & 2.6939 $\pm$ 0.1329 & 2.8322 & 1 \\
+stn\_prev\_mean & 1.0221 $\pm$ 0.1248 & 1.7860 & 2 \\
+user\_prev\_last & 0.7272 $\pm$ 0.0617 & 1.6499 & 3 \\
+user\_prev\_std & 0.3714 $\pm$ 0.0476 & 0.9976 & 4 \\
+user\_prev\_count & 0.2715 $\pm$ 0.0368 & 0.4363 & 5 \\
+hour\_prev\_mean & 0.0249 $\pm$ 0.0255 & 0.2954 & 6 \\
+Hour & 0.0757 $\pm$ 0.0385 & 0.2785 & 7 \\
+minutesAvailable & -0.0023 $\pm$ 0.0220 & 0.2066 & 8 \\
+Month & 0.0813 $\pm$ 0.0299 & 0.2043 & 9 \\
+DayOfWeek & 0.0222 $\pm$ 0.0113 & 0.1146 & 10 \\
+WhPerMile & -0.0144 $\pm$ 0.0155 & 0.1102 & 11 \\
+Year & 0.0102 $\pm$ 0.0175 & 0.1092 & 12 \\
+kWhRequested & -0.0059 $\pm$ 0.0110 & 0.1015 & 13 \\
+
+%==========================================================================
+% TABLE tab:cost : computational cost
+%==========================================================================
+CNN (Deep Learning) & 21.14 & 142.873 & 4.3 \\
+LSTM & 28.45 & 258.572 & 4.8 \\
+Linear Regression & 0.01 & 2.094 & 1.3 \\
+SVM & 0.55 & 305.050 & 1.3 \\
+KNN & 0.02 & 74.149 & 0.9 \\
+Decision Tree & 0.02 & 0.991 & 0.6 \\
+Random Forest & 2.22 & 61.123 & 2.3 \\
+XGBoost & 0.33 & 3.748 & 0.0 \\
+GBM & 3.14 & 7.060 & 0.8 \\
+LightGBM & 0.29 & 4.154 & 2.7 \\
+
+%==========================================================================
+% TABLE tab:hyper : selected hyperparameters (SET B, inner 5-fold grid search)
+%==========================================================================
+% Linear Regression    no tunable hyperparameters
+% SVM                  C = 10, epsilon = 0.5, gamma = scale, kernel = rbf
+% KNN                  n\_neighbors = 15, p = 1, weights = distance
+% Decision Tree        max\_depth = 5, min\_samples\_leaf = 4, min\_samples\_split = 10
+% Random Forest        max\_depth = 20, max\_features = 0.33, min\_samples\_leaf = 4, n\_estimators = 300
+% XGBoost              colsample\_bytree = 1.0, learning\_rate = 0.01, max\_depth = 5, n\_estimators = 300, subsample = 0.8
+% GBM                  learning\_rate = 0.01, max\_depth = 5, n\_estimators = 300, subsample = 0.8
+% LightGBM             learning\_rate = 0.01, min\_child\_samples = 20, n\_estimators = 300, num\_leaves = 31
+% CNN (Deep Learning)  trainable parameters = 16357, epochs run = 50
+% LSTM                 trainable parameters = 16961, epochs run = 30
+
+%==========================================================================
+% CHRONOLOGICAL SPLIT (robustness)
+%==========================================================================
+% Linear Regression    RMSE=8.566  R2=0.5885
+% SVM                  RMSE=8.642  R2=0.5812
+% KNN                  RMSE=8.230  R2=0.6202
+% Decision Tree        RMSE=8.884  R2=0.5574
+% Random Forest        RMSE=8.014  R2=0.6399
+% XGBoost              RMSE=8.842  R2=0.5616
+% GBM                  RMSE=8.590  R2=0.5863
+% LightGBM             RMSE=8.218  R2=0.6213

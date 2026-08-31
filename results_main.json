@@ -1,0 +1,491 @@
+{
+ "A_random": {
+  "tag": "SET A - user-declared + calendar only",
+  "split": "random",
+  "n_train": 3907,
+  "n_test": 977,
+  "features": [
+   "WhPerMile",
+   "kWhRequested",
+   "minutesAvailable",
+   "Hour",
+   "Month",
+   "Year",
+   "DayOfWeek"
+  ],
+  "metrics": {
+   "Linear Regression": {
+    "rmse": 10.969094677346755,
+    "mae": 7.959587798765457,
+    "r2": 0.06214044241913219,
+    "smape": 81.59185709080383
+   },
+   "SVM": {
+    "rmse": 11.411136152848233,
+    "mae": 7.070496849982274,
+    "r2": -0.014971886545459778,
+    "smape": 76.15334864392888
+   },
+   "KNN": {
+    "rmse": 11.153415757761092,
+    "mae": 7.973757595752691,
+    "r2": 0.030356654469162803,
+    "smape": 80.92810756679381
+   },
+   "Decision Tree": {
+    "rmse": 10.887713692763036,
+    "mae": 7.875661336124933,
+    "r2": 0.07600499703873087,
+    "smape": 81.20312618470312
+   },
+   "Random Forest": {
+    "rmse": 10.937154703768563,
+    "mae": 7.894845383220424,
+    "r2": 0.06759423753277038,
+    "smape": 80.7728540226841
+   },
+   "XGBoost": {
+    "rmse": 10.875747322648763,
+    "mae": 7.844855047443099,
+    "r2": 0.07803495307186248,
+    "smape": 80.90768162748816
+   },
+   "GBM": {
+    "rmse": 10.888059615026988,
+    "mae": 7.850778146490459,
+    "r2": 0.07594628213678878,
+    "smape": 80.93427371072738
+   },
+   "LightGBM": {
+    "rmse": 10.901238841677301,
+    "mae": 7.872486975079774,
+    "r2": 0.07370792483356636,
+    "smape": 80.82384619400565
+   }
+  },
+  "best_params": {
+   "Linear Regression": {},
+   "SVM": {
+    "C": 1,
+    "epsilon": 0.5,
+    "gamma": "scale",
+    "kernel": "rbf"
+   },
+   "KNN": {
+    "n_neighbors": 15,
+    "p": 2,
+    "weights": "uniform"
+   },
+   "Decision Tree": {
+    "max_depth": 3,
+    "min_samples_leaf": 4,
+    "min_samples_split": 2
+   },
+   "Random Forest": {
+    "max_depth": 10,
+    "max_features": 0.33,
+    "min_samples_leaf": 4,
+    "n_estimators": 300
+   },
+   "XGBoost": {
+    "colsample_bytree": 1.0,
+    "learning_rate": 0.01,
+    "max_depth": 3,
+    "n_estimators": 300,
+    "subsample": 1.0
+   },
+   "GBM": {
+    "learning_rate": 0.01,
+    "max_depth": 3,
+    "n_estimators": 300,
+    "subsample": 1.0
+   },
+   "LightGBM": {
+    "learning_rate": 0.01,
+    "min_child_samples": 20,
+    "n_estimators": 300,
+    "num_leaves": 15
+   }
+  },
+  "cost": {
+   "Linear Regression": {
+    "tune_s": 0.009331899986136705,
+    "fit_s": 0.0161017999635078,
+    "pred_ms_per_1k": 2.1758444269808312,
+    "peak_mb": 0.736914
+   },
+   "SVM": {
+    "tune_s": 18.087586599984206,
+    "fit_s": 1.2083829999901354,
+    "pred_ms_per_1k": 1032.3508700047034,
+    "peak_mb": 0.730221
+   },
+   "KNN": {
+    "tune_s": 1.7094002999947406,
+    "fit_s": 0.019293200050015002,
+    "pred_ms_per_1k": 40.229068551414635,
+    "peak_mb": 0.539353
+   },
+   "Decision Tree": {
+    "tune_s": 1.6167808000463992,
+    "fit_s": 0.03025430004345253,
+    "pred_ms_per_1k": 1.4437051912237764,
+    "peak_mb": 0.337902
+   },
+   "Random Forest": {
+    "tune_s": 61.4289301999961,
+    "fit_s": 2.808898399991449,
+    "pred_ms_per_1k": 51.16960080960115,
+    "peak_mb": 2.047248
+   },
+   "XGBoost": {
+    "tune_s": 13.867360499978531,
+    "fit_s": 0.8224166000145487,
+    "pred_ms_per_1k": 4.074206738279963,
+    "peak_mb": 0.034608
+   },
+   "GBM": {
+    "tune_s": 22.97781179996673,
+    "fit_s": 1.6187593000358902,
+    "pred_ms_per_1k": 8.000102322624887,
+    "peak_mb": 0.620305
+   },
+   "LightGBM": {
+    "tune_s": 96.34851439995691,
+    "fit_s": 1.0458458999637514,
+    "pred_ms_per_1k": 4.65977479424423,
+    "peak_mb": 1.937663
+   }
+  }
+ },
+ "B_random": {
+  "tag": "SET B - + causal behavioural history",
+  "split": "random",
+  "n_train": 3907,
+  "n_test": 977,
+  "features": [
+   "WhPerMile",
+   "kWhRequested",
+   "minutesAvailable",
+   "Hour",
+   "Month",
+   "Year",
+   "DayOfWeek",
+   "user_prev_mean",
+   "user_prev_last",
+   "user_prev_std",
+   "user_prev_count",
+   "stn_prev_mean",
+   "hour_prev_mean"
+  ],
+  "metrics": {
+   "Linear Regression": {
+    "rmse": 7.259901459700322,
+    "mae": 4.65776560964131,
+    "r2": 0.5891742181006476,
+    "smape": 56.395922089970306
+   },
+   "SVM": {
+    "rmse": 7.301323118567511,
+    "mae": 4.323422529137771,
+    "r2": 0.5844728784700983,
+    "smape": 50.62666952202753
+   },
+   "KNN": {
+    "rmse": 7.2307294742241295,
+    "mae": 4.6138138451359065,
+    "r2": 0.5924691733657975,
+    "smape": 53.79486863328846
+   },
+   "Decision Tree": {
+    "rmse": 7.03914954066813,
+    "mae": 4.429296568774938,
+    "r2": 0.6137783440418341,
+    "smape": 53.448842435843815
+   },
+   "Random Forest": {
+    "rmse": 6.888779621644441,
+    "mae": 4.228578030832022,
+    "r2": 0.6301029893400651,
+    "smape": 48.67000655886151
+   },
+   "XGBoost": {
+    "rmse": 6.9507331519670315,
+    "mae": 4.368270374610903,
+    "r2": 0.6234198102610561,
+    "smape": 52.89697750015549
+   },
+   "GBM": {
+    "rmse": 7.095002486391074,
+    "mae": 4.41509835696916,
+    "r2": 0.6076249875014711,
+    "smape": 53.16698034280822
+   },
+   "LightGBM": {
+    "rmse": 6.957534215314516,
+    "mae": 4.372496153766097,
+    "r2": 0.6226825071109716,
+    "smape": 52.87732449294577
+   }
+  },
+  "best_params": {
+   "Linear Regression": {},
+   "SVM": {
+    "C": 10,
+    "epsilon": 0.5,
+    "gamma": "scale",
+    "kernel": "rbf"
+   },
+   "KNN": {
+    "n_neighbors": 15,
+    "p": 1,
+    "weights": "distance"
+   },
+   "Decision Tree": {
+    "max_depth": 5,
+    "min_samples_leaf": 4,
+    "min_samples_split": 10
+   },
+   "Random Forest": {
+    "max_depth": 20,
+    "max_features": 0.33,
+    "min_samples_leaf": 4,
+    "n_estimators": 300
+   },
+   "XGBoost": {
+    "colsample_bytree": 1.0,
+    "learning_rate": 0.01,
+    "max_depth": 5,
+    "n_estimators": 300,
+    "subsample": 0.8
+   },
+   "GBM": {
+    "learning_rate": 0.01,
+    "max_depth": 5,
+    "n_estimators": 300,
+    "subsample": 0.8
+   },
+   "LightGBM": {
+    "learning_rate": 0.01,
+    "min_child_samples": 20,
+    "n_estimators": 300,
+    "num_leaves": 31
+   }
+  },
+  "cost": {
+   "Linear Regression": {
+    "tune_s": 0.005925400007981807,
+    "fit_s": 0.0124719999730587,
+    "pred_ms_per_1k": 2.0940634379108096,
+    "peak_mb": 1.304276
+   },
+   "SVM": {
+    "tune_s": 6.505883099976927,
+    "fit_s": 0.546896799991373,
+    "pred_ms_per_1k": 305.04974408862597,
+    "peak_mb": 1.293387
+   },
+   "KNN": {
+    "tune_s": 0.9746844000183046,
+    "fit_s": 0.0185485000256449,
+    "pred_ms_per_1k": 74.148618262509,
+    "peak_mb": 0.938035
+   },
+   "Decision Tree": {
+    "tune_s": 0.9791265999665484,
+    "fit_s": 0.01705470000160858,
+    "pred_ms_per_1k": 0.9907881644465784,
+    "peak_mb": 0.619254
+   },
+   "Random Forest": {
+    "tune_s": 83.10696419997839,
+    "fit_s": 2.2218777000089176,
+    "pred_ms_per_1k": 61.122824970781494,
+    "peak_mb": 2.267814
+   },
+   "XGBoost": {
+    "tune_s": 21.36901450000005,
+    "fit_s": 0.3263065000064671,
+    "pred_ms_per_1k": 3.7480040954782448,
+    "peak_mb": 0.037838
+   },
+   "GBM": {
+    "tune_s": 31.35226239997428,
+    "fit_s": 3.142906499968376,
+    "pred_ms_per_1k": 7.059979488445921,
+    "peak_mb": 0.765845
+   },
+   "LightGBM": {
+    "tune_s": 40.83734739996726,
+    "fit_s": 0.2920979000045918,
+    "pred_ms_per_1k": 4.153633564081474,
+    "peak_mb": 2.732174
+   }
+  }
+ },
+ "B_chrono": {
+  "tag": "SET B - chronological split (robustness)",
+  "split": "chrono",
+  "n_train": 3907,
+  "n_test": 977,
+  "features": [
+   "WhPerMile",
+   "kWhRequested",
+   "minutesAvailable",
+   "Hour",
+   "Month",
+   "Year",
+   "DayOfWeek",
+   "user_prev_mean",
+   "user_prev_last",
+   "user_prev_std",
+   "user_prev_count",
+   "stn_prev_mean",
+   "hour_prev_mean"
+  ],
+  "metrics": {
+   "Linear Regression": {
+    "rmse": 8.566413015157908,
+    "mae": 5.6638431145217805,
+    "r2": 0.5885256577526661,
+    "smape": 56.75455891988289
+   },
+   "SVM": {
+    "rmse": 8.642119830056885,
+    "mae": 5.159998963825821,
+    "r2": 0.5812206015564341,
+    "smape": 51.519605727842645
+   },
+   "KNN": {
+    "rmse": 8.230236738152518,
+    "mae": 5.110865104804063,
+    "r2": 0.6201873753239792,
+    "smape": 50.218793684365025
+   },
+   "Decision Tree": {
+    "rmse": 8.884374026282455,
+    "mae": 5.299905813935122,
+    "r2": 0.5574132494902219,
+    "smape": 52.23980970034538
+   },
+   "Random Forest": {
+    "rmse": 8.014253916469324,
+    "mae": 4.983985109067615,
+    "r2": 0.6398603507862254,
+    "smape": 50.41729839627421
+   },
+   "XGBoost": {
+    "rmse": 8.84249397552619,
+    "mae": 5.687129557484438,
+    "r2": 0.561576034204811,
+    "smape": 55.282000330867135
+   },
+   "GBM": {
+    "rmse": 8.589968126936643,
+    "mae": 5.518843120277561,
+    "r2": 0.586259680236443,
+    "smape": 54.64963463552667
+   },
+   "LightGBM": {
+    "rmse": 8.217868695750663,
+    "mae": 5.070661253211881,
+    "r2": 0.6213280494424867,
+    "smape": 52.36231304432061
+   }
+  },
+  "best_params": {
+   "Linear Regression": {},
+   "SVM": {
+    "C": 10,
+    "epsilon": 0.5,
+    "gamma": "scale",
+    "kernel": "rbf"
+   },
+   "KNN": {
+    "n_neighbors": 11,
+    "p": 1,
+    "weights": "distance"
+   },
+   "Decision Tree": {
+    "max_depth": 5,
+    "min_samples_leaf": 1,
+    "min_samples_split": 5
+   },
+   "Random Forest": {
+    "max_depth": null,
+    "max_features": 0.33,
+    "min_samples_leaf": 4,
+    "n_estimators": 100
+   },
+   "XGBoost": {
+    "colsample_bytree": 0.8,
+    "learning_rate": 0.05,
+    "max_depth": 5,
+    "n_estimators": 100,
+    "subsample": 1.0
+   },
+   "GBM": {
+    "learning_rate": 0.01,
+    "max_depth": 5,
+    "n_estimators": 300,
+    "subsample": 1.0
+   },
+   "LightGBM": {
+    "learning_rate": 0.01,
+    "min_child_samples": 20,
+    "n_estimators": 300,
+    "num_leaves": 31
+   }
+  },
+  "cost": {
+   "Linear Regression": {
+    "tune_s": 0.005466500006150454,
+    "fit_s": 0.011348699976224452,
+    "pred_ms_per_1k": 1.5079836073229538,
+    "peak_mb": 1.303232
+   },
+   "SVM": {
+    "tune_s": 6.230318599962629,
+    "fit_s": 0.4649118999950588,
+    "pred_ms_per_1k": 253.32323442324767,
+    "peak_mb": 1.293387
+   },
+   "KNN": {
+    "tune_s": 0.8620617000269704,
+    "fit_s": 0.01009549997979775,
+    "pred_ms_per_1k": 53.87226204238184,
+    "peak_mb": 0.937979
+   },
+   "Decision Tree": {
+    "tune_s": 0.9278670999919996,
+    "fit_s": 0.015001500025391579,
+    "pred_ms_per_1k": 0.8050153463766239,
+    "peak_mb": 0.619254
+   },
+   "Random Forest": {
+    "tune_s": 80.72624729998643,
+    "fit_s": 0.6951350999879651,
+    "pred_ms_per_1k": 28.73899693245272,
+    "peak_mb": 2.041761
+   },
+   "XGBoost": {
+    "tune_s": 20.216226699994877,
+    "fit_s": 0.10779709997586906,
+    "pred_ms_per_1k": 3.0015353489945524,
+    "peak_mb": 0.037254
+   },
+   "GBM": {
+    "tune_s": 31.32582279999042,
+    "fit_s": 3.8090740999905393,
+    "pred_ms_per_1k": 7.316274313444888,
+    "peak_mb": 0.714051
+   },
+   "LightGBM": {
+    "tune_s": 44.414827700005844,
+    "fit_s": 0.21308969997335225,
+    "pred_ms_per_1k": 4.864790159427278,
+    "peak_mb": 2.734574
+   }
+  }
+ }
+}

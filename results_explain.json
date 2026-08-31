@@ -1,0 +1,89 @@
+{
+ "model": "Random Forest",
+ "params": {
+  "max_depth": 20,
+  "max_features": 0.33,
+  "min_samples_leaf": 4,
+  "n_estimators": 300
+ },
+ "table": {
+  "user_prev_mean": {
+   "perm_dRMSE": 2.6938791132983053,
+   "perm_sd": 0.13294348930674835,
+   "mean_abs_shap": 2.8321747571257134,
+   "rank": 1.0
+  },
+  "stn_prev_mean": {
+   "perm_dRMSE": 1.0220767926257746,
+   "perm_sd": 0.12483988544460335,
+   "mean_abs_shap": 1.786003992715042,
+   "rank": 2.0
+  },
+  "user_prev_last": {
+   "perm_dRMSE": 0.7271542302919303,
+   "perm_sd": 0.061715557045209854,
+   "mean_abs_shap": 1.6498653013044717,
+   "rank": 3.0
+  },
+  "user_prev_std": {
+   "perm_dRMSE": 0.3714415791623332,
+   "perm_sd": 0.04755845507842457,
+   "mean_abs_shap": 0.9975974641656508,
+   "rank": 4.0
+  },
+  "user_prev_count": {
+   "perm_dRMSE": 0.27152355758175795,
+   "perm_sd": 0.036832665140286776,
+   "mean_abs_shap": 0.43633079036377637,
+   "rank": 5.0
+  },
+  "hour_prev_mean": {
+   "perm_dRMSE": 0.024860637197328266,
+   "perm_sd": 0.025472868058277892,
+   "mean_abs_shap": 0.29537625565710457,
+   "rank": 6.0
+  },
+  "Hour": {
+   "perm_dRMSE": 0.07569184675798107,
+   "perm_sd": 0.038458928044479986,
+   "mean_abs_shap": 0.27850713930472154,
+   "rank": 7.0
+  },
+  "minutesAvailable": {
+   "perm_dRMSE": -0.0022817224742025448,
+   "perm_sd": 0.021961159250480002,
+   "mean_abs_shap": 0.2065632180516258,
+   "rank": 8.0
+  },
+  "Month": {
+   "perm_dRMSE": 0.08134430462376319,
+   "perm_sd": 0.029938982531255154,
+   "mean_abs_shap": 0.20428238143599564,
+   "rank": 9.0
+  },
+  "DayOfWeek": {
+   "perm_dRMSE": 0.0222049777236404,
+   "perm_sd": 0.011300461134576934,
+   "mean_abs_shap": 0.11459837316240432,
+   "rank": 10.0
+  },
+  "WhPerMile": {
+   "perm_dRMSE": -0.014433438625896678,
+   "perm_sd": 0.015478118768054962,
+   "mean_abs_shap": 0.11018112814923,
+   "rank": 11.0
+  },
+  "Year": {
+   "perm_dRMSE": 0.010181925843027469,
+   "perm_sd": 0.01747984316366366,
+   "mean_abs_shap": 0.10924426139247138,
+   "rank": 12.0
+  },
+  "kWhRequested": {
+   "perm_dRMSE": -0.005888525187513298,
+   "perm_sd": 0.011040597143341263,
+   "mean_abs_shap": 0.10148615343127365,
+   "rank": 13.0
+  }
+ }
+}
